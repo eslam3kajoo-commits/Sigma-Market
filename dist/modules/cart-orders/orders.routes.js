@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const orders_controller_1 = require("./orders.controller");
+const authenticate_1 = require("../../middleware/authenticate");
+const validate_1 = require("../../middleware/validate");
+const router = (0, express_1.Router)();
+router.use(authenticate_1.authenticate);
+router.post('/', (0, validate_1.validate)(orders_controller_1.createOrderSchema), orders_controller_1.createOrder);
+router.get('/', orders_controller_1.getOrders);
+router.get('/:id', orders_controller_1.getOrderById);
+exports.default = router;

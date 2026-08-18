@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const inventory_controller_1 = require("./inventory.controller");
+const authenticate_1 = require("../../middleware/authenticate");
+const authorize_1 = require("../../middleware/authorize");
+const validate_1 = require("../../middleware/validate");
+const router = (0, express_1.Router)();
+router.use(authenticate_1.authenticate);
+router.get('/', inventory_controller_1.getInventoryList);
+router.post('/movement', (0, authorize_1.requireRole)('Admin', 'Merchant'), (0, validate_1.validate)(inventory_controller_1.inventoryMovementSchema), inventory_controller_1.addInventoryMovement);
+exports.default = router;

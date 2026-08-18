@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const donations_controller_1 = require("./donations.controller");
+const authenticate_1 = require("../../middleware/authenticate");
+const authorize_1 = require("../../middleware/authorize");
+const validate_1 = require("../../middleware/validate");
+const router = (0, express_1.Router)();
+router.use(authenticate_1.authenticate);
+router.get('/', donations_controller_1.getDonations);
+router.post('/request', (0, authorize_1.requireRole)('Charity', 'Admin'), (0, validate_1.validate)(donations_controller_1.requestDonationSchema), donations_controller_1.requestDonation);
+exports.default = router;
